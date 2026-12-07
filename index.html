@@ -35,18 +35,8 @@
     <link rel="preload" as="image" type="image/avif" href="/img/hero-bg-960.avif" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" type="image/avif" href="/img/hero-bg.avif" media="(min-width: 769px)" fetchpriority="high">
     <link rel="prefetch" href="/bashwars/" vite-ignore>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     {% if isProduction %}
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-111652431-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'UA-111652431-1');
-    </script>
     <!-- Yandex.Metrika counter -->
     <script>
         (function (d, w, c) {
@@ -145,7 +135,7 @@
         <div class="container">
             <div class="features-row">
                 <div class="features-images">
-                    <img src="{{ rulesImage }}" alt="Правила соревнований">
+                    <img src="{{ rulesImage }}" width="600" height="400" alt="Правила соревнований">
                 </div>
                 <div class="features-text">
                     <h2>Правила соревнований</h2>
@@ -286,16 +276,16 @@
                         <h3>Мы в соцсетях</h3>
                         <div class="footer-social">
                             <a href="https://vk.com/vsfi_volgactf" target="_blank" aria-label="VK" class="footer-social-link footer-social-link--vk">
-                                <i class="fa-brands fa-vk"></i>
+                                {{ icon('vk') }}
                             </a>
                             <a href="https://t.me/vsfi_volgactf" target="_blank" aria-label="Telegram" class="footer-social-link footer-social-link--tg">
-                                <i class="fa-brands fa-telegram"></i>
+                                {{ icon('telegram') }}
                             </a>
                             <a href="https://www.youtube.com/@volgactf" target="_blank" aria-label="YouTube" class="footer-social-link footer-social-link--yt">
-                                <i class="fa-brands fa-youtube"></i>
+                                {{ icon('youtube') }}
                             </a>
                             <a href="https://github.com/vsfi" target="_blank" aria-label="GitHub" class="footer-social-link footer-social-link--gh">
-                                <i class="fa-brands fa-github"></i>
+                                {{ icon('github') }}
                             </a>
                         </div>
                     </div>

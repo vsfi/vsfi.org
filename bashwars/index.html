@@ -1,25 +1,20 @@
 <!doctype html>
-<html>
+<html lang="ru">
     <head>
         <meta charset="UTF-8" />
-        <meta http-equiv="Content-Language" content="ru" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Bashwars на VSFI</title>
         <meta name="description" content="Bashwars на VSFI" />
-        <meta name="og:title" content="Bashwars на VSFI" />
-        <meta name="og:description" content="Bashwars на VSFI" />
-        <meta name="og:image" content="https://vsfi.org/img/vsfi_logo.jpeg" />
-        <meta name="og:type" content="website" />
-        <meta name="og:url" content="https://vsfi.org/bashwars/" />
+        <meta property="og:title" content="Bashwars на VSFI" />
+        <meta property="og:description" content="Bashwars на VSFI" />
+        <meta property="og:image" content="https://vsfi.org/img/logo@3x.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://vsfi.org/bashwars/" />
         <meta property="og:updated_time" content="2025-01-02T00:00:00+00:00" />
         <link rel="canonical" href="https://vsfi.org/bashwars/" />
         <meta name="keywords" content="vsfi, bashwars" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-        <link rel="stylesheet" href="../css/style.css" />
-        <link rel="stylesheet" href="../css/bashwars.css" />
+        <!-- Imports the shared style.css/responsive.css first, then the Bashwars overrides -->
+        <link rel="stylesheet" href="../src/css/bashwars.css" />
 
         <link rel="apple-touch-icon" sizes="57x57" href="../apple-icon-57x57.png" />
         <link rel="apple-touch-icon" sizes="60x60" href="../apple-icon-60x60.png" />
@@ -40,17 +35,6 @@
         <meta name="theme-color" content="#ffffff" />
 
         {% if isProduction %}
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-111652431-1"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'UA-111652431-1');
-        </script>
         <!-- Yandex.Metrika counter -->
         <script type="text/javascript">
             (function (d, w, c) {
@@ -100,7 +84,7 @@
         </header>
         {% endif %}
 
-        <img class="logo" src="../img/bashwars.webp" />
+        <img class="logo" src="../img/bashwars.webp" width="1920" height="1280" alt="Bashwars" />
         <div class="text-container">
             <h1>wth?</h1>
             <p class="text">
@@ -108,7 +92,7 @@
                 контейнер с заданием и единственное правило: решением задания является однострочная команда, а побеждает
                 сильнейший и быстрейший. Мы проводили Bashwars в 2021, 2022, 2023 и 2024 годах на VSFI. За это время
                 появилось порядка 50 заданий разного уровня сложности на любой вкус и все они доступны
-                <a target="_blank" href="https://github.com/vsfi/bashwars"><i class="fa-brands fa-github" style="margin-right:0.3em"></i>здесь</a>
+                <a target="_blank" href="https://github.com/vsfi/bashwars">{{ icon('github') }}здесь</a>
             </p>
         </div>
     </body>

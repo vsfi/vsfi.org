@@ -10,27 +10,12 @@
         <meta property="og:type" content="website" />
         <meta property="og:description" content="Заявка на участие VSFI" />
         <meta property="og:image" content="https://vsfi.org/img/logo@3x.png" />
-        <link rel="stylesheet" href="/css/style.css" />
+        <meta http-equiv="refresh" content="0; url={{ signUpFormUrl }}" />
+        <link rel="stylesheet" href="../src/css/style.css" />
 
-        {% if isProduction %}
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-111652431-1"></script>
         <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'UA-111652431-1');
-            gtag('event', 'page_view', {
-                event_callback: function () {
-                    setTimeout(function () {
-                        window.location = '{{ signUpFormUrl }}';
-                    }, 150);
-                }
-            });
+            window.location.replace({{ signUpFormUrl | dump | safe }});
         </script>
-        {% endif %}
     </head>
     <body
         style="

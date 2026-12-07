@@ -17,10 +17,10 @@ src/
   js/main.js            — JS entry (Embla, GLightbox, scroll animations)
   css/style.css         — main styles (design tokens, all sections)
   css/responsive.css    — breakpoints (768px, 480px)
+  css/bashwars.css      — Bashwars page styles (self-hosted Open Sans via @fontsource)
 bashwars/index.html     — Bashwars page (Nunjucks template)
 reg/index.html          — Google Forms redirect (Nunjucks template)
 public/                 — static assets copied verbatim to dist/
-  css/                  — styles for static pages
   img/                  — images, gallery photos, partners, favicons
   fonts/                — "FE The Professional" woff2
   *.png, *.ico, *.xml, *.txt, CNAME — favicons, manifest, robots, etc.
@@ -70,9 +70,16 @@ npm run build                        # banner hidden (default)
 
 Set `SIGN_UP_OPENED` in the repository variables: **Settings → Secrets and variables → Actions → Variables**. The workflow reads it from `vars.SIGN_UP_OPENED`.
 
+## No external CDNs
+
+Some CDNs (e.g. Cloudflare, Google Fonts) may be unreachable for visitors in Russia, so all assets are bundled locally. All pages share the stylesheets in `src/css/` (Vite bundles them).
+
+- Brand icons (VK, Telegram, YouTube, GitHub) are inlined as SVG at build time from `@fortawesome/free-brands-svg-icons`: use `{{ icon('github') }}` in templates. To add one, import it in `vite.config.js` and add it to `icons`.
+- Fonts: "FE The Professional" lives in `public/fonts/`; Open Sans (Bashwars) comes from `@fontsource/open-sans`.
+
 ## Tracking scripts
 
-Google Analytics and Yandex Metrika scripts are included only when running in CI (GitHub Actions sets `CI=true` automatically). During local dev and manual builds they are excluded.
+The Yandex Metrika script is included only when running in CI (GitHub Actions sets `CI=true` automatically). During local dev and manual builds they are excluded.
 
 ```bash
 CI=true npm run build   # tracking included
@@ -85,8 +92,8 @@ All editable content lives here. No code changes needed when editing.
 
 ```jsonc
 {
-    "signUpFormUrl": "https://forms.gle/...",  // Google Forms URL for /reg/ redirect
-    "rulesImage": "img/rules.webp",            // image for Rules section
+    "signUpFormUrl": "https://forms.gle/...", // Google Forms URL for /reg/ redirect
+    "rulesImage": "img/rules.webp" // image for Rules section
     // ...videos, testimonials, partners, gallery
 }
 ```
@@ -121,7 +128,7 @@ magick input.jpg -resize 200x -quality 80 -strip gallery/thumbs/NNN.webp
 
 ### Rules image
 
-`public/img/rules.webp` — 600px wide WebP, displayed inline in the Rules section (not a lightbox, no thumbnail needed). Process the same way, just at 600px.
+`public/img/rules.webp` — 600px wide WebP, displayed inline in the Rules section (not a lightbox, no thumbnail needed). Process the same way, just at 600px. The `<img>` in `index.html` has `width="600" height="400"` to reserve space; update them if the aspect ratio changes.
 
 ### Hero background
 

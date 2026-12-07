@@ -1,3 +1,7 @@
+@import './style.css';
+@import './responsive.css';
+@import '@fontsource/open-sans/300.css';
+
 .page-bashwars {
     background-color: black;
     font-family: 'Open Sans', sans-serif;
@@ -30,4 +34,8 @@
 
 .text {
     font-size: 3vw;
+}
+
+.page-bashwars .icon {
+    margin-right: 0.3em;
 }
