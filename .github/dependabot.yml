@@ -1,0 +1,33 @@
+# Dependabot:
+# - npm: security updates only.
+# - GitHub Actions: version updates (weekly, grouped into one PR).
+#
+# `open-pull-requests-limit: 0` turns off routine version-bump PRs; Dependabot still
+# opens PRs for packages with known vulnerabilities (security updates have their own limit).
+# Requires "Dependabot alerts" and "Dependabot security updates" to be enabled in
+# Settings → Advanced Security (formerly Code security and analysis).
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 0
+      groups:
+          npm-security:
+              applies-to: security-updates
+              patterns:
+                  - '*'
+      commit-message:
+          prefix: deps
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          github-actions:
+              patterns:
+                  - '*'
+      commit-message:
+          prefix: ci
