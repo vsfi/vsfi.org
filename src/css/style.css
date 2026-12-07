@@ -286,8 +286,23 @@ section {
 #home {
     position: relative;
     background: var(--color-bg) url('/img/hero-bg.webp') center/cover no-repeat;
+    background-image: image-set(
+        url('/img/hero-bg.avif') type('image/avif'),
+        url('/img/hero-bg.webp') type('image/webp')
+    );
     padding: 7rem 0 5rem;
     text-align: center;
+}
+
+/* Keep in sync with the hero preload <link>s in index.html */
+@media (max-width: 768px) {
+    #home {
+        background-image: url('/img/hero-bg-960.webp');
+        background-image: image-set(
+            url('/img/hero-bg-960.avif') type('image/avif'),
+            url('/img/hero-bg-960.webp') type('image/webp')
+        );
+    }
 }
 
 #home::before {
@@ -618,7 +633,9 @@ a.partner-logo {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
     font-size: 1.25rem;
-    transition: background 0.2s, color 0.2s;
+    transition:
+        background 0.2s,
+        color 0.2s;
 }
 
 .footer-social-link:hover {
