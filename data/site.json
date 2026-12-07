@@ -10,16 +10,22 @@
     "partners": [
         [
             { "img": "img/partners/ssau.png", "alt": "Самарский университет", "url": "https://ssau.ru" },
-            { "img": "img/partners/dit.svg", "alt": "Министерство цифрового развития и связи Самарской области", "url": "https://dit.samregion.ru" },
-            { "img": "img/partners/psuti.svg", "alt": "Поволжский государственный университет телекоммуникаций и информатики", "url": "https://psuti.ru" }
+            {
+                "img": "img/partners/dit.svg",
+                "alt": "Министерство цифрового развития и связи Самарской области",
+                "url": "https://dit.samregion.ru"
+            },
+            {
+                "img": "img/partners/psuti.svg",
+                "alt": "Поволжский государственный университет телекоммуникаций и информатики",
+                "url": "https://psuti.ru"
+            }
         ],
         [
             { "img": "img/partners/solar.svg", "alt": "Солар", "url": "https://rt-solar.ru/" },
             { "img": "img/partners/ctech.svg", "alt": "Компьютерные технологии" }
         ],
-        [
-            { "img": "img/partners/waicore.svg", "alt": "Waicore", "url": "https://waicore.net" }
-        ]
+        [{ "img": "img/partners/waicore.svg", "alt": "Waicore", "url": "https://waicore.net" }]
     ],
     "gallery": [
         { "thumb": "img/gallery/thumbs/036.webp", "full": "img/gallery/036.webp" },

@@ -34,8 +34,8 @@ All editable content lives here. No code changes needed when editing.
 
 ```jsonc
 {
-    "signUpFormUrl": "https://forms.gle/...",  // Google Forms URL for /reg/ redirect
-    "rulesImage": "img/rules.webp",            // image for Rules section (600px wide WebP)
+    "signUpFormUrl": "https://forms.gle/...", // Google Forms URL for /reg/ redirect
+    "rulesImage": "img/rules.webp", // image for Rules section (600px wide WebP)
     "videos": [
         "gEtFDT5maLg", // YouTube video IDs
         "sk7-xs2rEyI"

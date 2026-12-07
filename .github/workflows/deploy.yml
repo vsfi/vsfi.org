@@ -2,8 +2,13 @@ name: Deploy to GitHub Pages
 
 on:
     push:
-        branches: [master, feature/new-site]
+        branches: [master]
     workflow_dispatch:
+
+# One deploy at a time; a newer push waits rather than cancelling an in-flight deploy.
+concurrency:
+    group: pages
+    cancel-in-progress: false
 
 jobs:
     build-and-deploy:
