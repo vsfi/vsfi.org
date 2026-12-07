@@ -9,9 +9,17 @@
     },
     "partners": [
         [
-            { "img": "img/partners/ssau.png", "alt": "Самарский университет", "url": "https://ssau.ru" },
             {
-                "img": "img/partners/dit.svg",
+                "img": "img/partners/ssau.webp",
+                "width": 480,
+                "height": 240,
+                "alt": "Самарский университет",
+                "url": "https://ssau.ru"
+            },
+            {
+                "img": "img/partners/dit.webp",
+                "width": 218,
+                "height": 240,
                 "alt": "Министерство цифрового развития и связи Самарской области",
                 "url": "https://dit.samregion.ru"
             },
