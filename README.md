@@ -47,7 +47,7 @@ All editable content lives here. No code changes needed when editing.
     },
     "partners": [
         [
-            { "img": "img/partners/ssau.png", "alt": "SSAU", "url": "https://ssau.ru" },
+            { "img": "img/partners/ssau.webp", "width": 480, "height": 240, "alt": "SSAU", "url": "https://ssau.ru" },
             { "img": "img/partners/ctech.svg", "alt": "CTech" }
         ]
     ],
@@ -57,7 +57,7 @@ All editable content lives here. No code changes needed when editing.
 
 - **signUpFormUrl** — Google Forms destination for the /reg/ redirect page.
 - **videos** — array of YouTube IDs. Add more, they auto-grid.
-- **partners** — nested arrays. One inner array = one row. `url` is optional (omit for a plain logo).
+- **partners** — nested arrays. One inner array = one row. `url` is optional (omit for a plain logo). `width`/`height` are optional: set them to the image's pixel size for raster logos to avoid layout shift. Raster logos should be WebP, about 240px tall (they display at most ~106px tall), metadata stripped.
 - **gallery** — `thumb` for the carousel, `full` for lightbox. Reorder, add, or remove.
 - **testimonials** — three text blocks used across the page.
 

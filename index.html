@@ -230,7 +230,7 @@
                 <div class="partners-row">
                     {% for p in row %}
                     {% if p.url %}<a class="partner-logo" target="_blank" href="{{ p.url }}">{% else %}<span class="partner-logo">{% endif %}
-                        <img src="{{ p.img }}" alt="{{ p.alt }}">
+                        <img src="{{ p.img }}"{% if p.width %} width="{{ p.width }}" height="{{ p.height }}"{% endif %} alt="{{ p.alt }}" loading="lazy">
                     {% if p.url %}</a>{% else %}</span>{% endif %}
                     {% endfor %}
                 </div>
