@@ -28,6 +28,8 @@ public/                 — static assets copied verbatim to dist/
 
 ## Build
 
+Requires Node 26 (see `.nvmrc`).
+
 ```
 npm run dev           # dev server with hot reload
 npm run build         # production build → dist/
