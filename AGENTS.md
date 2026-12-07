@@ -122,3 +122,14 @@ magick input.jpg -resize 200x -quality 80 -strip gallery/thumbs/NNN.webp
 ### Rules image
 
 `public/img/rules.webp` — 600px wide WebP, displayed inline in the Rules section (not a lightbox, no thumbnail needed). Process the same way, just at 600px.
+
+### Hero background
+
+`public/img/hero-bg*` — the hero sits under a 78% white overlay, so it is compressed hard. Four files: AVIF (served first via CSS `image-set()`) and WebP fallback, at 1600px (desktop) and 960px (≤768px). Metadata stripped. `index.html` preloads the AVIF; keep its `<link rel="preload">` media queries in sync with `#home` in `src/css/style.css`.
+
+```bash
+cwebp -q 45 -m 6 -sharp_yuv -metadata none input.png -o hero-bg.webp
+cwebp -q 45 -m 6 -sharp_yuv -metadata none -resize 960 0 input.png -o hero-bg-960.webp
+magick input.png -strip -quality 45 hero-bg.avif
+magick input.png -strip -resize 960x -quality 45 hero-bg-960.avif
+```

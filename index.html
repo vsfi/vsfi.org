@@ -31,7 +31,10 @@
     <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
     <meta name="theme-color" content="#3B82F6">
 
-    <link rel="prefetch" href="bashwars/index.html">
+    <!-- Hero background: keep in sync with #home in src/css/style.css -->
+    <link rel="preload" as="image" type="image/avif" href="/img/hero-bg-960.avif" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="/img/hero-bg.avif" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="prefetch" href="/bashwars/" vite-ignore>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
@@ -204,7 +207,7 @@
 
                 <div class="video-wrapper">
                     {% for id in videos %}
-                    <iframe src="https://www.youtube.com/embed/{{ id }}" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/{{ id }}" loading="lazy" allowfullscreen></iframe>
                     {% endfor %}
                 </div>
                 <script>
@@ -257,12 +260,13 @@
                 <div class="embla" id="gallery-carousel">
                     <div class="embla__container">
                         {% for img in gallery %}
-                        <div class="embla__slide"><a href="{{ img.full }}" data-gallery="gallery"><img src="{{ img.thumb }}" alt=""></a></div>
+                        <div class="embla__slide"><a href="{{ img.full }}" data-gallery="gallery"><img src="{{ img.thumb }}" alt="" loading="lazy"></a></div>
                         {% endfor %}
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
         <!-- Footer -->
         <footer id="footer">
