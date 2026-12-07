@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { readFileSync } from 'fs';
-import nunjucks from 'vite-plugin-nunjucks';
+import nunjucks from 'nunjucks';
 
 function loadSiteData() {
     return JSON.parse(readFileSync('./data/site.json', 'utf-8'));
@@ -15,17 +15,31 @@ function isProduction() {
     return process.env.CI === 'true';
 }
 
+// Renders every HTML entry as a Nunjucks template before Vite processes it.
+// site.json is re-read on each render so edits show up in the dev server without a restart.
+function nunjucksHtml() {
+    const env = new nunjucks.Environment(null, { autoescape: true });
+    return {
+        name: 'nunjucks-html',
+        enforce: 'pre',
+        transformIndexHtml: {
+            order: 'pre',
+            handler: (html) =>
+                env.renderString(html, {
+                    ...loadSiteData(),
+                    signUpOpened: showAnnouncement(),
+                    isProduction: isProduction()
+                })
+        }
+    };
+}
+
 export default defineConfig({
     base: './',
     appType: 'mpa',
     publicDir: 'public',
     plugins: [
-        nunjucks({
-            templatesDir: '.',
-            variables: {
-                '*': { ...loadSiteData(), signUpOpened: showAnnouncement(), isProduction: isProduction() }
-            }
-        }),
+        nunjucksHtml(),
         {
             name: 'dev-server-config',
             configureServer(server) {
@@ -46,9 +60,9 @@ export default defineConfig({
     build: {
         rollupOptions: {
             input: {
-                main: resolve(__dirname, 'index.html'),
-                'bashwars/index': resolve(__dirname, 'bashwars/index.html'),
-                'reg/index': resolve(__dirname, 'reg/index.html')
+                main: resolve(import.meta.dirname, 'index.html'),
+                'bashwars/index': resolve(import.meta.dirname, 'bashwars/index.html'),
+                'reg/index': resolve(import.meta.dirname, 'reg/index.html')
             }
         },
         outDir: 'dist'
